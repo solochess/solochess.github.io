@@ -3,3 +3,8 @@ body {
   margin: 0;
   padding: 2rem;
 }
+
+.board {
+  width: min(90vw, 560px);
+  aspect-ratio: 1;
+}

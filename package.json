@@ -9,14 +9,24 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "vendor:chessground": "bash scripts/vendor-chessground.sh"
   },
   "dependencies": {
+    "chess.js": "^1.4.0",
     "solid-js": "^1.9.21"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "jsdom": "^31.3.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.4",
-    "vite-plugin-solid": "^2.11.17"
-  }
+    "vite-plugin-solid": "^2.11.17",
+    "vitest": "^5.1.2"
+  },
+  "license": "GPL-3.0-only"
 }
