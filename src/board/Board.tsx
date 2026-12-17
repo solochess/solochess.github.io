@@ -3,6 +3,7 @@ import { BoardController, type BoardState } from "./BoardController";
 import "../vendor/chessground/assets/chessground.base.css";
 import "../vendor/chessground/assets/chessground.brown.css";
 import "../vendor/chessground/assets/chessground.cburnett.css";
+import "./board-theme.css";
 
 interface Props extends BoardState {
   onMove: (from: string, to: string) => void;

@@ -1,0 +1,47 @@
+/* Board theme. Loaded after the vendored chessground CSS, so it overrides it
+   without touching src/vendor. Colors are CSS variables, swapped for dark mode. */
+.board {
+  --sq-light: #e8dcc4;
+  --sq-dark: #b08b62;
+  --coord-on-light: rgba(80, 60, 40, 0.85);
+  --coord-on-dark: rgba(255, 255, 255, 0.85);
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .board {
+    --sq-light: #8a8d93;
+    --sq-dark: #4b4f58;
+    --coord-on-light: rgba(40, 42, 48, 0.9);
+    --coord-on-dark: rgba(230, 230, 230, 0.85);
+  }
+}
+
+/* a1 is dark: conic quadrants run clockwise from the top-right. */
+.board cg-board {
+  background-color: var(--sq-light);
+  background-image: conic-gradient(
+    var(--sq-dark) 25%,
+    var(--sq-light) 0 50%,
+    var(--sq-dark) 0 75%,
+    var(--sq-light) 0
+  );
+  background-size: 25% 25%;
+}
+
+.board .orientation-white .ranks :nth-child(odd),
+.board .orientation-white .files :nth-child(even),
+.board .orientation-black .ranks :nth-child(even),
+.board .orientation-black .files :nth-child(odd) {
+  color: var(--coord-on-light);
+}
+
+.board .orientation-white .ranks :nth-child(even),
+.board .orientation-white .files :nth-child(odd),
+.board .orientation-black .ranks :nth-child(odd),
+.board .orientation-black .files :nth-child(even) {
+  color: var(--coord-on-dark);
+}
