@@ -32,21 +32,18 @@ export function recordMistake(log: MistakeLog, m: Omit<Mistake, "count">): Mista
 
 const KEY = "solochess:mistakes:v1";
 
-export function loadMistakes(storage: Pick<Storage, "getItem"> = localStorage): MistakeLog {
+export function loadMistakes(storage?: Pick<Storage, "getItem">): MistakeLog {
   try {
-    const raw = storage.getItem(KEY);
+    const raw = (storage ?? localStorage).getItem(KEY);
     return raw ? (JSON.parse(raw) as MistakeLog) : {};
   } catch {
     return {};
   }
 }
 
-export function saveMistakes(
-  log: MistakeLog,
-  storage: Pick<Storage, "setItem"> = localStorage,
-): void {
+export function saveMistakes(log: MistakeLog, storage?: Pick<Storage, "setItem">): void {
   try {
-    storage.setItem(KEY, JSON.stringify(log));
+    (storage ?? localStorage).setItem(KEY, JSON.stringify(log));
   } catch {
     // Storage full or blocked: the log just won't persist.
   }

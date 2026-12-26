@@ -3,9 +3,9 @@ import { activeTab, addTab, closeTab, setActive, type TabsState, updateTab } fro
 
 const KEY = "solochess:tabs:v1";
 
-export function loadTabs(storage: Pick<Storage, "getItem"> = localStorage): TabsState {
+export function loadTabs(storage?: Pick<Storage, "getItem">): TabsState {
   try {
-    const raw = storage.getItem(KEY);
+    const raw = (storage ?? localStorage).getItem(KEY);
     if (raw) return JSON.parse(raw) as TabsState;
   } catch {
     // Corrupt or blocked storage: start fresh.
@@ -13,9 +13,9 @@ export function loadTabs(storage: Pick<Storage, "getItem"> = localStorage): Tabs
   return { tabs: [] };
 }
 
-export function saveTabs(state: TabsState, storage: Pick<Storage, "setItem"> = localStorage): void {
+export function saveTabs(state: TabsState, storage?: Pick<Storage, "setItem">): void {
   try {
-    storage.setItem(KEY, JSON.stringify(state));
+    (storage ?? localStorage).setItem(KEY, JSON.stringify(state));
   } catch {
     // Storage full or blocked (private mode): tabs just won't persist.
   }
