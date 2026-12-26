@@ -9,6 +9,9 @@ export interface BoardState {
   /** Side allowed to move; undefined = board is read-only. */
   movableColor?: Color;
   dests: Dests;
+  lastMove?: [string, string];
+  /** Hint drawn on the board: an arrow (from + to) or a circle on one square (from only). */
+  hint?: { from: string; to?: string };
 }
 
 export interface BoardOptions {
@@ -47,6 +50,12 @@ function toConfig(s: BoardState) {
     fen: s.fen,
     orientation: s.orientation,
     turnColor: s.movableColor,
+    lastMove: s.lastMove as Key[] | undefined,
+    drawable: {
+      autoShapes: s.hint
+        ? [{ orig: s.hint.from as Key, dest: s.hint.to as Key | undefined, brush: "green" }]
+        : [],
+    },
     movable: {
       color: s.movableColor,
       dests: s.dests as Map<Key, Key[]>,

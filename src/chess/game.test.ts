@@ -11,7 +11,7 @@ describe("Game", () => {
 
   it("plays legal moves and flips the turn", () => {
     const game = new Game();
-    expect(game.move("e2", "e4")).toBe(true);
+    expect(game.move("e2", "e4")).toBe("e4");
     expect(game.turn()).toBe("black");
     expect(game.fen()).toContain("4P3");
   });
@@ -19,7 +19,7 @@ describe("Game", () => {
   it("rejects illegal moves without changing state", () => {
     const game = new Game();
     const before = game.fen();
-    expect(game.move("e2", "e5")).toBe(false);
+    expect(game.move("e2", "e5")).toBeNull();
     expect(game.fen()).toBe(before);
   });
 
@@ -39,5 +39,24 @@ describe("Game", () => {
       game.move(f, t);
     }
     expect(game.isGameOver()).toBe(true);
+  });
+});
+
+describe("Game helpers", () => {
+  it("previews moves without playing them", () => {
+    const game = new Game();
+    const before = game.fen();
+    expect(game.preview("g1", "f3")).toBe("Nf3");
+    expect(game.fen()).toBe(before);
+  });
+
+  it("normalizes check markers in SAN and history", () => {
+    const game = new Game();
+    for (const san of ["e4", "e5", "Qh5", "Nc6", "Bc4", "Nf6", "Qxf7#"]) game.playSan(san);
+    expect(game.history().at(-1)).toBe("Qxf7");
+  });
+
+  it("gives the squares of a SAN move", () => {
+    expect(new Game().squaresOf("Nf3")).toEqual({ from: "g1", to: "f3" });
   });
 });

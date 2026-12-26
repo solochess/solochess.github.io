@@ -14,7 +14,9 @@
     "test:watch": "vitest",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "vendor:chessground": "bash scripts/vendor-chessground.sh"
+    "vendor:chessground": "bash scripts/vendor-chessground.sh",
+    "vendor:openings": "bash scripts/vendor-openings.sh",
+    "vendor:stockfish": "bash scripts/vendor-stockfish.sh"
   },
   "dependencies": {
     "chess.js": "^1.4.0",
@@ -22,6 +24,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
     "jsdom": "^31.3.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.4",

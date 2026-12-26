@@ -19,10 +19,19 @@ export default function Board(props: Props) {
     orientation: props.orientation,
     movableColor: props.movableColor,
     dests: props.dests,
+    lastMove: props.lastMove,
+    hint: props.hint,
   });
 
   onMount(() => {
-    board = new BoardController(el, state(), { onMove: (f, t) => props.onMove(f, t) });
+    board = new BoardController(el, state(), {
+      onMove: (f, t) => {
+        props.onMove(f, t);
+        // Re-sync: if the handler rejected the move, props didn't change and the
+        // piece would otherwise stay on the square the user dragged it to.
+        board?.set(state());
+      },
+    });
   });
   createEffect(() => board?.set(state()));
   onCleanup(() => board?.destroy());
