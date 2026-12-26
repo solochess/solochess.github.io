@@ -1,4 +1,4 @@
-import { createEffect, onCleanup, onMount } from "solid-js";
+import { createEffect, createMemo, onCleanup, onMount } from "solid-js";
 import { BoardController, type BoardState } from "./BoardController";
 import "../vendor/chessground/assets/chessground.base.css";
 import "../vendor/chessground/assets/chessground.brown.css";
@@ -14,14 +14,14 @@ export default function Board(props: Props) {
   let el!: HTMLDivElement;
   let board: BoardController | undefined;
 
-  const state = (): BoardState => ({
+  const state = createMemo<BoardState>(() => ({
     fen: props.fen,
     orientation: props.orientation,
     movableColor: props.movableColor,
     dests: props.dests,
     lastMove: props.lastMove,
     hint: props.hint,
-  });
+  }));
 
   onMount(() => {
     board = new BoardController(el, state(), {
