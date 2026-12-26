@@ -1,0 +1,60 @@
+{
+  "language.name": "Português",
+
+  "nav.practice": "Praticar",
+  "nav.explore": "Explorar",
+
+  "settings.title": "Configurações",
+  "settings.theme": "Tema",
+  "settings.theme.auto": "Automático",
+  "settings.theme.light": "Claro",
+  "settings.theme.dark": "Escuro",
+  "settings.language": "Idioma",
+  "settings.language.auto": "Automático",
+
+  "loading.openings": "A carregar aberturas…",
+  "loading.engine": "A carregar o motor…",
+
+  "tab.new": "Novo estudo",
+  "tab.close": "Fechar separador",
+  "tab.add": "Novo separador",
+  "tab.addLabel": "+ Novo",
+  "tab.none": "Nenhum separador aberto. Comece um novo.",
+
+  "chooser.title": "Com que cor quer praticar?",
+  "chooser.white": "♔ Jogar com as Brancas",
+  "chooser.black": "♚ Jogar com as Pretas",
+
+  "grade.book": "Lance de teoria",
+  "grade.best": "Melhor lance",
+  "grade.good": "Bom lance",
+  "grade.inaccuracy": "Imprecisão",
+  "grade.mistake": "Erro",
+  "grade.blunder": "Erro grave",
+
+  "game.yourMove": "Seu turno",
+  "game.firstMove": "Faça o seu primeiro lance.",
+  "game.unnamed": "Posição sem nome",
+  "game.noOpening": "Nenhuma abertura reconhecida ainda",
+  "game.won": "Ganhou! 🎉",
+  "game.lost": "Perdeu",
+  "game.draw": "Empate",
+  "game.givingUp": "Está a perder muito aqui. Quer tentar outra vez?",
+  "game.better": "Melhor:",
+  "game.tryAgain": "Tentar outra vez",
+  "game.showBetter": "Mostrar o melhor lance",
+  "game.continue": "Continuar",
+  "game.moves": "Lances",
+
+  "explore.play": "Faça um lance",
+  "explore.hint": "Mova as peças para descobrir em que abertura está.",
+  "explore.outOfBook": "Fora da teoria.",
+  "explore.bookMoves": "Lances de teoria",
+  "explore.browse": "Procurar",
+  "explore.undo": "Anular",
+  "explore.reset": "Recomeçar",
+  "explore.flip": "Virar",
+
+  "picker.search": "Pesquisar {count} aberturas…",
+  "picker.showing": "A mostrar {shown} de {total}. Refine a pesquisa."
+}

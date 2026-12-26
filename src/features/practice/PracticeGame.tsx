@@ -3,23 +3,23 @@ import Board from "../../board/Board";
 import { type Color, epdOf } from "../../chess/game";
 import { isBad } from "../../engine/judge";
 import type { UciEngine } from "../../engine/uci";
+import { t } from "../../i18n";
 import { logMistake } from "../../mistakes/log";
 import type { OpeningsDb } from "../../openings/db";
 import { PracticeSession } from "../../practice/session";
 import type { PlayedMove } from "../../practice/types";
-import { NEW_TAB_TITLE } from "../../tabs/state";
 import { patchTab, tabsState } from "../../tabs/store";
 
 /** Opponent strength: Stockfish's lowest UCI_Elo. */
 const OPPONENT_ELO = 1320;
 
-const LABEL: Record<NonNullable<PlayedMove["grade"]>, { icon: string; text: string }> = {
-  book: { icon: "📖", text: "Book move" },
-  best: { icon: "✓", text: "Best move" },
-  good: { icon: "✓", text: "Good move" },
-  inaccuracy: { icon: "?!", text: "Inaccuracy" },
-  mistake: { icon: "?", text: "Mistake" },
-  blunder: { icon: "??", text: "Blunder" },
+const ICON: Record<NonNullable<PlayedMove["grade"]>, string> = {
+  book: "📖",
+  best: "✓",
+  good: "✓",
+  inaccuracy: "?!",
+  mistake: "?",
+  blunder: "??",
 };
 
 interface Props {
@@ -60,7 +60,7 @@ export default function PracticeGame(props: Props) {
     const opening = session.openingName();
     patchTab(props.tabId, {
       moves: [...session.moves],
-      title: opening?.name ?? NEW_TAB_TITLE,
+      title: opening?.name,
     });
   };
 
@@ -146,9 +146,9 @@ export default function PracticeGame(props: Props) {
   const resultText = () => {
     const r = view().result;
     if (!r) return undefined;
-    if (r === "1/2-1/2") return "Draw";
+    if (r === "1/2-1/2") return t("game.draw");
     const whiteWon = r === "1-0";
-    return whiteWon === (props.color === "white") ? "You won! 🎉" : "You lost";
+    return whiteWon === (props.color === "white") ? t("game.won") : t("game.lost");
   };
 
   const opening = () => session.openingName();
@@ -165,31 +165,31 @@ export default function PracticeGame(props: Props) {
           onMove={onMove}
         />
         <p class="status">
-          <Show when={resultText()} fallback={busy() ? "…" : blocked() ? "" : "Your move"}>
+          <Show when={resultText()} fallback={busy() ? "…" : blocked() ? "" : t("game.yourMove")}>
             {resultText()}
           </Show>
         </p>
       </section>
 
       <section>
-        <Show when={moves().length > 0} fallback={<p class="muted">Play your first move.</p>}>
-          <h2>{opening()?.name ?? "Unnamed position"}</h2>
-          <p class="muted">{opening()?.eco ?? "No opening recognised yet"}</p>
+        <Show when={moves().length > 0} fallback={<p class="muted">{t("game.firstMove")}</p>}>
+          <h2>{opening()?.name ?? t("game.unnamed")}</h2>
+          <p class="muted">{opening()?.eco ?? t("game.noOpening")}</p>
         </Show>
 
         <Show when={feedback()}>
           {(f) => (
             <div class={`feedback ${f().grade}`}>
               <strong>
-                {LABEL[f().grade ?? "good"].icon} {LABEL[f().grade ?? "good"].text}
+                {ICON[f().grade ?? "good"]} {t(`grade.${f().grade ?? "good"}`)}
               </strong>
               <span> · {f().san}</span>
               <Show when={f().grade && isBad(f().grade ?? "good") && !revealed()}>
-                <p>You're giving up a lot here. Want to try again?</p>
+                <p>{t("game.givingUp")}</p>
               </Show>
               <Show when={(f().bestSan && !blocked()) || revealed()}>
                 <p>
-                  Better:{" "}
+                  {t("game.better")}{" "}
                   <strong>
                     {[f().bestSan, ...(f().alternatives ?? [])].filter(Boolean).join(", ")}
                   </strong>
@@ -198,15 +198,15 @@ export default function PracticeGame(props: Props) {
               <Show when={blocked()}>
                 <div class="row">
                   <button type="button" class="primary" onClick={tryAgain}>
-                    Try again
+                    {t("game.tryAgain")}
                   </button>
                   <Show when={!revealed()}>
                     <button type="button" onClick={() => setRevealed(true)}>
-                      Show better move
+                      {t("game.showBetter")}
                     </button>
                   </Show>
                   <button type="button" onClick={keepGoing}>
-                    Continue
+                    {t("game.continue")}
                   </button>
                 </div>
               </Show>
@@ -218,7 +218,7 @@ export default function PracticeGame(props: Props) {
           ✓ {score().good} · ?! {score().inaccuracy} · ? {score().mistake} · ?? {score().blunder}
         </p>
 
-        <h3>Moves</h3>
+        <h3>{t("game.moves")}</h3>
         <ol class="movelist">
           <For each={moves()}>
             {(m, i) => (
@@ -233,7 +233,7 @@ export default function PracticeGame(props: Props) {
                     m.grade !== "book"
                   }
                 >
-                  <small> {LABEL[m.grade ?? "good"].icon}</small>
+                  <small> {ICON[m.grade ?? "good"]}</small>
                 </Show>
               </li>
             )}

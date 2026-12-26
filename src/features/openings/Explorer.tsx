@@ -1,6 +1,7 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import Board from "../../board/Board";
 import { Game } from "../../chess/game";
+import { t } from "../../i18n";
 import type { Family, OpeningsDb } from "../../openings/db";
 import OpeningPicker from "./OpeningPicker";
 import { useOpenings } from "./useOpenings";
@@ -10,7 +11,7 @@ type Named = { eco: string; name: string } | undefined;
 export default function Explorer() {
   const db = useOpenings();
   return (
-    <Show when={db()} fallback={<p class="muted">Loading openings…</p>}>
+    <Show when={db()} fallback={<p class="muted">{t("loading.openings")}</p>}>
       {(loaded) => <ExplorerBoard db={loaded()} />}
     </Show>
   );
@@ -98,21 +99,24 @@ function ExplorerBoard(props: { db: OpeningsDb }) {
         />
         <div class="row">
           <button type="button" onClick={undo} disabled={view().ply === 0}>
-            Undo
+            {t("explore.undo")}
           </button>
           <button type="button" onClick={() => loadFamily({ name: "", lines: [] })}>
-            Reset
+            {t("explore.reset")}
           </button>
           <button type="button" onClick={() => setFlipped((f) => !f)}>
-            Flip
+            {t("explore.flip")}
           </button>
         </div>
       </section>
       <section>
-        <h2>{current()?.name ?? "Play a move"}</h2>
-        <p class="muted">{current()?.eco ?? "Move pieces to find out which opening you're in."}</p>
-        <Show when={bookMoves().length > 0} fallback={<p class="muted">Out of book.</p>}>
-          <h3>Book moves</h3>
+        <h2>{current()?.name ?? t("explore.play")}</h2>
+        <p class="muted">{current()?.eco ?? t("explore.hint")}</p>
+        <Show
+          when={bookMoves().length > 0}
+          fallback={<p class="muted">{t("explore.outOfBook")}</p>}
+        >
+          <h3>{t("explore.bookMoves")}</h3>
           <ul class="chips">
             <For each={bookMoves()}>
               {(m) => (
@@ -128,7 +132,7 @@ function ExplorerBoard(props: { db: OpeningsDb }) {
             </For>
           </ul>
         </Show>
-        <h3>Browse</h3>
+        <h3>{t("explore.browse")}</h3>
         <OpeningPicker db={props.db} selected={family()} onPick={loadFamily} />
       </section>
     </div>

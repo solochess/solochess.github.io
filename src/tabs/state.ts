@@ -3,7 +3,8 @@ import type { PlayedMove } from "../practice/types";
 
 export interface Tab {
   id: string;
-  title: string;
+  /** Opening name once recognised; undefined shows a translated placeholder. */
+  title?: string;
   /** Undefined until the player picks a side at the start of the tab. */
   color?: Color;
   createdAt: number;
@@ -15,10 +16,14 @@ export interface TabsState {
   activeId?: string;
 }
 
-export const NEW_TAB_TITLE = "New study";
+/** Older saves stored this English placeholder as the title. */
+export const LEGACY_NEW_TAB_TITLE = "New study";
+
+export const tabTitle = (tab: Tab): string | undefined =>
+  tab.title && tab.title !== LEGACY_NEW_TAB_TITLE ? tab.title : undefined;
 
 export function addTab(state: TabsState, id: string, now: number): TabsState {
-  const tab: Tab = { id, title: NEW_TAB_TITLE, createdAt: now, moves: [] };
+  const tab: Tab = { id, createdAt: now, moves: [] };
   return { tabs: [...state.tabs, tab], activeId: id };
 }
 

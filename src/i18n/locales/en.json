@@ -1,0 +1,60 @@
+{
+  "language.name": "English",
+
+  "nav.practice": "Practice",
+  "nav.explore": "Explore",
+
+  "settings.title": "Settings",
+  "settings.theme": "Theme",
+  "settings.theme.auto": "Auto",
+  "settings.theme.light": "Light",
+  "settings.theme.dark": "Dark",
+  "settings.language": "Language",
+  "settings.language.auto": "Auto",
+
+  "loading.openings": "Loading openings…",
+  "loading.engine": "Loading engine…",
+
+  "tab.new": "New study",
+  "tab.close": "Close tab",
+  "tab.add": "New tab",
+  "tab.addLabel": "+ New",
+  "tab.none": "No tabs open. Start a new one.",
+
+  "chooser.title": "Which side do you want to practise?",
+  "chooser.white": "♔ Play White",
+  "chooser.black": "♚ Play Black",
+
+  "grade.book": "Book move",
+  "grade.best": "Best move",
+  "grade.good": "Good move",
+  "grade.inaccuracy": "Inaccuracy",
+  "grade.mistake": "Mistake",
+  "grade.blunder": "Blunder",
+
+  "game.yourMove": "Your move",
+  "game.firstMove": "Play your first move.",
+  "game.unnamed": "Unnamed position",
+  "game.noOpening": "No opening recognised yet",
+  "game.won": "You won! 🎉",
+  "game.lost": "You lost",
+  "game.draw": "Draw",
+  "game.givingUp": "You're giving up a lot here. Want to try again?",
+  "game.better": "Better:",
+  "game.tryAgain": "Try again",
+  "game.showBetter": "Show better move",
+  "game.continue": "Continue",
+  "game.moves": "Moves",
+
+  "explore.play": "Play a move",
+  "explore.hint": "Move pieces to find out which opening you're in.",
+  "explore.outOfBook": "Out of book.",
+  "explore.bookMoves": "Book moves",
+  "explore.browse": "Browse",
+  "explore.undo": "Undo",
+  "explore.reset": "Reset",
+  "explore.flip": "Flip",
+
+  "picker.search": "Search {count} openings…",
+  "picker.showing": "Showing {shown} of {total}. Refine your search."
+}

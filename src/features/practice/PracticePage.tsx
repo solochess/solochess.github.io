@@ -1,6 +1,8 @@
 import { createResource, For, onMount, Show } from "solid-js";
 import { getEngine } from "../../engine";
+import { t } from "../../i18n";
 import { loadOpenings } from "../../openings/load";
+import { tabTitle } from "../../tabs/state";
 import { currentTab, newTab, patchTab, removeTab, selectTab, tabsState } from "../../tabs/store";
 import PracticeGame from "./PracticeGame";
 
@@ -30,24 +32,20 @@ export default function PracticePage() {
                 <span aria-hidden="true">
                   {tab.color === "black" ? "♚" : tab.color ? "♔" : "＋"}
                 </span>{" "}
-                {tab.title}
+                {tabTitle(tab) ?? t("tab.new")}
               </button>
-              <button type="button" aria-label="Close tab" onClick={() => removeTab(tab.id)}>
+              <button type="button" aria-label={t("tab.close")} onClick={() => removeTab(tab.id)}>
                 ×
               </button>
             </div>
           )}
         </For>
-        <button type="button" class="newtab" onClick={newTab} aria-label="New tab">
-          + New
+        <button type="button" class="newtab" onClick={newTab} aria-label={t("tab.add")}>
+          {t("tab.addLabel")}
         </button>
       </div>
 
-      <Show
-        when={currentTab()?.id}
-        keyed
-        fallback={<p class="muted">No tabs open. Start a new one.</p>}
-      >
+      <Show when={currentTab()?.id} keyed fallback={<p class="muted">{t("tab.none")}</p>}>
         {(id) => {
           const tab = () => tabsState().tabs.find((t) => t.id === id);
           return (
@@ -55,28 +53,28 @@ export default function PracticePage() {
               when={tab()?.color}
               fallback={
                 <div class="chooser">
-                  <h2>Which side do you want to practise?</h2>
+                  <h2>{t("chooser.title")}</h2>
                   <div class="row">
                     <button
                       type="button"
                       class="primary"
                       onClick={() => patchTab(id, { color: "white" })}
                     >
-                      ♔ Play White
+                      {t("chooser.white")}
                     </button>
                     <button
                       type="button"
                       class="primary"
                       onClick={() => patchTab(id, { color: "black" })}
                     >
-                      ♚ Play Black
+                      {t("chooser.black")}
                     </button>
                   </div>
                 </div>
               }
             >
               {(color) => (
-                <Show when={deps()} fallback={<p class="muted">Loading engine…</p>}>
+                <Show when={deps()} fallback={<p class="muted">{t("loading.engine")}</p>}>
                   {(d) => (
                     <PracticeGame tabId={id} color={color()} db={d().db} engine={d().engine} />
                   )}

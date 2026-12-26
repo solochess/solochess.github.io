@@ -38,6 +38,7 @@ Opening study usually means memorisation, and memorisation fades. What sticks is
 - **Try again.** After a mistake or blunder you can take the move back, peek at the better move, or carry on.
 - **See which opening you're in.** The 3,800+ named openings from Lichess are recognised live, even when you reach a position by a different move order.
 - **Explore the theory.** Browse openings by family, see the book moves and the names of the variations they lead to.
+- **Your language, your theme.** Language and light/dark mode based on system preferences. Check [docs/TRANSLATING.md](docs/TRANSLATING.md) to learn how to contribute to adding your language.
 - **Keep your progress.** Tabs and mistakes are saved in your browser (`localStorage`). Nothing leaves your device.
 
 Coming next: a "fix my mistakes" queue with spaced repetition, and a theory review of finished games.
@@ -81,12 +82,14 @@ Pushes to `main` are tested and deployed automatically by GitHub Actions.
 - `src/practice/`: a game against the computer, with a book-then-engine opponent and per-move judging.
 - `src/tabs/`, `src/mistakes/`: study tabs and the mistake log, persisted in `localStorage`.
 - `src/openings/`: openings data (index built from the vendored TSVs) and spaced-repetition helpers.
-- `src/features/`: the Practice and Explore screens.
+- `src/features/`: the Practice, Explore and Settings screens.
+- `src/i18n/`: translations (`locales/*.json`) and language detection.
+- `src/settings/`: theme preference (auto / light / dark).
 - `src/vendor/`: copied third-party code, excluded from lint and format.
 
 ## Contributing
 
-Issues and pull requests are welcome. Run `pnpm lint && pnpm test && pnpm build` before opening one.
+Issues and pull requests are welcome. Want to translate Solochess? See [docs/TRANSLATING.md](docs/TRANSLATING.md). Run `pnpm lint && pnpm test && pnpm build` before opening one.
 
 ## License
 

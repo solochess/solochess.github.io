@@ -1,11 +1,13 @@
 import { type JSX, Match, Switch } from "solid-js";
 import Explorer from "./features/openings/Explorer";
 import PracticePage from "./features/practice/PracticePage";
+import Settings from "./features/settings/Settings";
+import { type Key, t } from "./i18n";
 import { type Route, route } from "./router";
 
-const NAV: { route: Route; label: string }[] = [
-  { route: "practice", label: "Practice" },
-  { route: "explore", label: "Explore" },
+const NAV: { route: Route; label: Key }[] = [
+  { route: "practice", label: "nav.practice" },
+  { route: "explore", label: "nav.explore" },
 ];
 
 export default function App(): JSX.Element {
@@ -16,10 +18,11 @@ export default function App(): JSX.Element {
         <nav>
           {NAV.map((n) => (
             <a href={`#/${n.route}`} classList={{ active: route() === n.route }}>
-              {n.label}
+              {t(n.label)}
             </a>
           ))}
         </nav>
+        <Settings />
       </header>
       <Switch>
         <Match when={route() === "practice"}>

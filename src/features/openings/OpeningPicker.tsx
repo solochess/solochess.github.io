@@ -1,4 +1,5 @@
 import { createMemo, createSignal, For } from "solid-js";
+import { t } from "../../i18n";
 import type { Family, OpeningsDb } from "../../openings/db";
 
 interface Props {
@@ -24,7 +25,7 @@ export default function OpeningPicker(props: Props) {
     <div class="picker">
       <input
         type="search"
-        placeholder={`Search ${props.db.families.length} openings…`}
+        placeholder={t("picker.search", { count: props.db.families.length })}
         value={query()}
         onInput={(e) => setQuery(e.currentTarget.value)}
       />
@@ -45,9 +46,7 @@ export default function OpeningPicker(props: Props) {
         </For>
       </ul>
       {matches().total > MAX_SHOWN && (
-        <p class="muted">
-          Showing {MAX_SHOWN} of {matches().total}. Refine your search.
-        </p>
+        <p class="muted">{t("picker.showing", { shown: MAX_SHOWN, total: matches().total })}</p>
       )}
     </div>
   );
